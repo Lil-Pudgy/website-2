@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography | My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* NEW LUXURY PALETTE INTEGRATED */
+            --primary: #c5a059;        /* Champagne Gold */
+            --accent: #c5a059;         /* Standardized to Gold */
+            --multi: #8e7341;          /* Muted Bronze */
+            --bg: #0a0a0b;             /* Deep Obsidian */
+            --bg-surface: #121214;     /* Rich Charcoal */
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        /* --- AMBIENT GLOW ORBS --- */
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at top, #1a1a1a, var(--bg));
+        }
+        .orb {
+            position: absolute;
+            width: 800px; height: 800px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s infinite alternate;
+        }
+        /* Gold ambient glow */
+        .orb-1 { top: -10%; left: -10%; background: radial-gradient(circle, rgba(197, 160, 89, 0.05) 0%, transparent 70%); }
+        .orb-2 { bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(142, 115, 65, 0.05) 0%, transparent 70%); animation-delay: -5s; }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 100px); }
+        }
+
+        /* --- PAGE ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 120px 10% 10% 10%;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background-color: var(--bg);
+        }
+
+        /* --- FLOATING GLASS NAV --- */
+        .nav-glass {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            padding: 12px 40px;
+            border-radius: 0; /* Sharp corners for authority */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-glass a {
+            text-decoration: none;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+
+        .nav-glass a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 10px; font-weight: 800; letter-spacing: -2px; }
+        
+        h2.category-title { 
+            margin-top: 100px; 
+            border-left: 2px solid var(--accent); 
+            padding-left: 20px; 
+            text-transform: uppercase; 
+            letter-spacing: 5px;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+            perspective: 1500px;
+        }
+
+        /* --- 3D TILT PHOTO CARDS --- */
+        .photo-card {
+            background: var(--bg-surface);
+            height: 450px;
+            border-radius: 0; /* Sharp for Luxury look */
+            border: 1px solid rgba(197, 160, 89, 0.05);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.1s ease-out, border 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .photo-card img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 11, 0.9), transparent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s ease;
+            transform: translateZ(60px); 
+        }
+
+        .view-text {
+            color: #000;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: none;
+            padding: 12px 25px;
+            font-size: 0.7rem;
+            background: var(--primary);
+        }
+
+        .photo-card:hover {
+            border-color: var(--primary);
+        }
+
+        .photo-card:hover .photo-overlay { opacity: 1; }
+        .photo-card:hover img { transform: scale(1.05); }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(5, 5, 8, 0.98);
+            backdrop-filter: blur(20px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 80%;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .lightbox-caption { margin-top: 25px; font-size: 0.9rem; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+        .close-btn { position: absolute; top: 30px; right: 50px; font-size: 3rem; color: white; cursor: pointer; transition: 0.3s; }
+        .close-btn:hover { color: var(--accent); transform: rotate(90deg); }
+
+        .top-btn { margin: 100px 0; text-align: center; }
+        .top-link { color: var(--accent); text-decoration: none; font-size: 0.7rem; letter-spacing: 5px; font-weight: bold; opacity: 0.5; transition: 0.3s; border-bottom: 1px solid transparent; }
+        .top-link:hover { opacity: 1; border-color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <nav class="nav-glass">
+        <a href="Wesbite.HTML">HOME</a>
+        <a href="#automobile">AUTO</a>
+        <a href="#portrait">PORTRAIT</a>
+        <a href="#dramatic">DRAMATIC</a>
+        <a href="#multi">COLORED</a>
+    </nav>
+    
+    <header class="reveal">
+        <p style="color: var(--accent); letter-spacing: 8px; font-weight: bold; font-size: 0.7rem; margin-bottom: 10px; text-transform: uppercase;">Curated Work</p>
+        <h1>Photography</h1>
+    </header>
+
+    <section id="automobile" class="reveal">
+        <h2 class="category-title">Automobile</h2>
+        <div class="gallery">
+            <div class="photo-card" onclick="openLightbox('GT3 front view.PNG', 'Porsche GT3: Aerodynamic Prowess')"><img src="GT3 front view.PNG"><div class="photo-overlay"><div class="view-text">View Detail</div></div></div>
+            <div class="photo-card" onclick="openLightbox('GT3 wheels.PNG', 'GT3: Precision Engineering')"><img src="GT3 wheels.PNG"><div class="photo-overlay"><div class="view-text">View Detail</div></div></div>
+            <div class="photo-card" onclick="openLightbox('GT3 low back shot.PNG', 'GT3: Stance and Silhouette')"><img src="GT3 low back shot.PNG"><div class="photo-overlay"><div class="view-text">View Detail</div></div></div>
+            <div class="photo-card" onclick="openLightbox('GT3 front shot 2.PNG', 'GT3: Dynamic Front Profile')"><img src="GT3 front shot 2.PNG"><div class="photo-overlay"><div class="view-text">View Detail</div></div></div>
+            <div class="photo-card" onclick="openLightbox('AMGgts front shot.PNG', 'AMG GT S: The Face of Performance')"><img src="AMGgts front shot.PNG"><div class="photo-overlay"><div class="view-text">View Detail</div></div></div>
+            <div class="photo-card" onclick="openLightbox('AMGgts side shot.PNG', 'AMG GT S: Elegance in Speed')"><img src="AMGgts side shot.PNG"><div class="photo-overlay"><div class="view-text">View Detail</div></div></div>
+        </div>
+    </section>
+
+    <section id="portrait" class="reveal">
+        <h2 class="category-title" style="border-color: var(--primary);">Portrait</h2>
+        <div class="gallery">
+            <div class="photo-card" onclick="openLightbox('ANT 1.PNG', 'Portrait 01')"><img src="ANT 1.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 2.PNG', 'Portrait 02')"><img src="ANT 2.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 3.PNG', 'Portrait 03')"><img src="ANT 3.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 5.PNG', 'Portrait 05')"><img src="ANT 5.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+        </div>
+    </section>
+
+    <section id="dramatic" class="reveal">
+        <h2 class="category-title" style="border-color: var(--multi);">Dramatic Lighting</h2>
+        <div class="gallery">
+            <div class="photo-card" onclick="openLightbox('ANT 7.PNG', 'Chiaroscuro Study')"><img src="ANT 7.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 8.PNG', 'Moody Atmosphere')"><img src="ANT 8.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 9.PNG', 'High Contrast Portrait')"><img src="ANT 9.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 10.PNG', 'Shadow Play')"><img src="ANT 10.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+        </div>
+    </section>
+
+    <section id="multi" class="reveal">
+        <h2 class="category-title" style="border-color: var(--multi);">Multi Colored Light</h2>
+        <div class="gallery">
+            <div class="photo-card" onclick="openLightbox('ANT 11.PNG', 'Neon Hues 01')"><img src="ANT 11.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 12.PNG', 'Neon Hues 02')"><img src="ANT 12.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 13.PNG', 'Neon Hues 03')"><img src="ANT 13.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+            <div class="photo-card" onclick="openLightbox('ANT 14.PNG', 'Neon Hues 04')"><img src="ANT 14.PNG"><div class="photo-overlay"><div class="view-text">View Image</div></div></div>
+        </div>
+    </section>
+
+    <div class="top-btn reveal">
+        <a href="#" class="top-link">BACK TO TOP ↑</a>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" class="lightbox-content" src="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <script>
+        // --- 3D TILT EFFECT ---
+        const cards = document.querySelectorAll('.photo-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 12; 
+                const rotateY = (centerX - x) / 12;
+                
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateX(0) rotateY(0) scale(1)`;
+            });
+        });
+
+        // --- SCROLL REVEAL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- LIGHTBOX ---
+        function openLightbox(imageSrc, description) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = imageSrc;
+            document.getElementById('lightbox-caption').innerText = description;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

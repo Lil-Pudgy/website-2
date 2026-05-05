@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Visual Prestige</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #c5a059;
+            --bg: #0a0a0b;
+            --bg-surface: #121214;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --accent-dim: #8e7341;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% -20%, #1a1a1a, var(--bg));
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-glass {
+            position: fixed;
+            top: 30px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(10, 10, 11, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            padding: 12px 40px;
+            display: flex; gap: 30px;
+        }
+
+        .nav-glass a {
+            text-decoration: none; color: white;
+            font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 2px; opacity: 0.6;
+            transition: 0.3s; text-transform: uppercase;
+        }
+        .nav-glass a:hover { opacity: 1; color: var(--primary); }
+
+        /* --- CONTACT SECTION --- */
+        .contact-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 150px 10% 100px 10%;
+            text-align: center;
+        }
+
+        .subtitle { 
+            color: var(--primary); 
+            letter-spacing: 8px; 
+            text-transform: uppercase; 
+            font-size: 0.7rem; 
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        h1 { 
+            font-size: clamp(3rem, 8vw, 6rem); 
+            font-weight: 800; 
+            letter-spacing: -3px; 
+            margin: 0 0 40px 0;
+            line-height: 1;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            width: 100%;
+            max-width: 1100px;
+            text-align: left;
+        }
+
+        .contact-info h2 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        /* --- FORM STYLING --- */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        input, textarea {
+            background: var(--bg-surface);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            padding: 15px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.4s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .submit-btn:hover {
+            background: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.2);
+        }
+
+        #form-status {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .contact-wrapper { grid-template-columns: 1fr; gap: 50px; }
+            h1 { font-size: 4rem; }
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 60px 0; 
+            font-size: 0.65rem; 
+            color: var(--accent-dim); 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <nav class="nav-glass">
+        <a href="Wesbite.HTML">HOME</a>
+        <a href="Photography.HTML">PHOTOGRAPHY</a>
+        <a href="Graphics.HTML">DIGITAL ART</a>
+    </nav>
+
+    <section class="contact-container">
+        <p class="subtitle">Secure Your Legacy</p>
+        <h1>GET IN TOUCH</h1>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>The Inquiry</h2>
+                <p>For commissions, high-tier branding requests, or general inquiries regarding visual assets, please use the form or reach out directly via email.</p>
+                
+                <div style="margin-top: 40px;">
+                    <label>Direct Email</label>
+                    <p style="margin-top: 5px; color: var(--primary);">contact@portfolio.com</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label>Response Time</label>
+                    <p style="margin-top: 5px;">Within 24-48 business hours.</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" rows="5" required placeholder="Tell me about your vision..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Inquiry</button>
+                    <div id="form-status">Message Sent. I will reach out shortly.</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>&copy; 2026 VISUAL PRESTIGE &bull; ALL RIGHTS RESERVED</footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('form-status');
+            status.style.display = 'block';
+            status.style.color = 'var(--primary)';
+            this.reset();
+            
+            // Optional: Hide message after 5 seconds
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

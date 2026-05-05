@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design | Visual Prestige</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #c5a059;
+            --bg: #0a0a0b;
+            --bg-surface: #121214;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        /* Standard cursor restored */
+        * { cursor: auto; }
+
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at top, #1a1a1a, var(--bg));
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 120px 10% 10% 10%;
+            background-color: var(--bg);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-glass {
+            position: fixed;
+            top: 30px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(10, 10, 11, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            padding: 12px 40px;
+            display: flex; gap: 30px;
+        }
+
+        .nav-glass a {
+            text-decoration: none; color: white;
+            font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 2px; opacity: 0.6;
+            transition: 0.3s; text-transform: uppercase;
+        }
+        .nav-glass a:hover { opacity: 1; color: var(--primary); }
+
+        /* --- QUICK JUMP MENU --- */
+        .jump-menu {
+            display: flex; justify-content: center;
+            gap: 40px; margin-top: 40px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+            padding-bottom: 20px;
+        }
+        .jump-menu a {
+            color: var(--text-dim); text-decoration: none;
+            font-size: 0.65rem; letter-spacing: 3px;
+            text-transform: uppercase; transition: 0.4s;
+        }
+        .jump-menu a:hover { color: var(--primary); }
+
+        /* --- PROCESS SECTION --- */
+        .process-box {
+            margin: 100px 0; padding: 60px;
+            background: var(--bg-surface);
+            border-left: 3px solid var(--primary);
+        }
+        .process-box h2 { font-size: 0.8rem; letter-spacing: 5px; color: var(--primary); text-transform: uppercase; margin-bottom: 20px; }
+        .process-box p { font-size: 1.1rem; line-height: 1.8; color: var(--text-dim); max-width: 800px; margin: 0; }
+
+        /* --- GRID STYLING --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; letter-spacing: -3px; margin: 0; }
+        .subtitle { color: var(--primary); letter-spacing: 8px; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; }
+
+        h2.category-title { margin-top: 80px; border-left: 2px solid var(--primary); padding-left: 20px; text-transform: uppercase; letter-spacing: 5px; font-size: 1rem; }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px; margin-top: 30px; perspective: 1000px;
+        }
+
+        .design-card {
+            background: var(--bg-surface); border: 1px solid rgba(197, 160, 89, 0.05);
+            position: relative; overflow: hidden; height: 450px;
+            transition: border 0.4s; transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .design-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .photo-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 11, 0.6); display: flex;
+            justify-content: center; align-items: center; opacity: 0; transition: 0.4s; z-index: 2;
+        }
+        .view-text { color: #000; background: var(--primary); padding: 12px 25px; font-size: 0.7rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+
+        .design-card:hover .photo-overlay { opacity: 1; }
+        .design-card:hover img { transform: scale(1.05); }
+        .design-card:hover { border-color: var(--primary); }
+
+        .card-info { position: absolute; bottom: 0; left: 0; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); width: 100%; z-index: 1; }
+        .card-info h3 { margin: 0; font-size: 0.8rem; letter-spacing: 2px; color: var(--primary); text-transform: uppercase; }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none; position: fixed; z-index: 2000; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(15px); justify-content: center; align-items: center;
+        }
+        .lightbox-content { max-width: 85%; max-height: 80%; border: 1px solid var(--primary); }
+        .close-btn { position: absolute; top: 30px; right: 50px; font-size: 3rem; color: white; transition: 0.3s; cursor: pointer; }
+
+        footer { text-align: center; margin-top: 150px; padding-bottom: 40px; font-size: 0.65rem; color: var(--primary); letter-spacing: 4px; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <nav class="nav-glass">
+        <a href="Wesbite.HTML">HOME</a>
+        <a href="Photography.HTML">PHOTOGRAPHY</a>
+        <a href="file:///Users/p1/Desktop/HTML%20AI/Graphics.HTML" style="color: var(--primary); opacity: 1;">DIGITAL ART</a>
+    </nav>
+
+    <header class="reveal">
+        <p class="subtitle">Visual Communication</p>
+        <h1>Graphic Design</h1>
+        <div class="jump-menu">
+            <a href="#logos">Logos</a>
+            <a href="#vector">Vector</a>
+            <a href="#posters">Posters</a>
+            <a href="#flyers">Flyers</a>
+        </div>
+    </header>
+
+    <section class="process-box reveal">
+        <h2>Design Philosophy</h2>
+        <p>I don't just create images; I engineer visual authority. Every pixel is placed with intentionality to ensure your brand doesn't just exist—it leads.</p>
+    </section>
+
+    <section id="logos" class="reveal">
+        <h2 class="category-title">Logos</h2>
+        <div class="grid">
+            <div class="design-card" onclick="openLightbox('Logo 1.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Logo 1.PNG">
+                <div class="card-info"><h3>Brand Mark 01</h3></div>
+            </div>
+            <div class="design-card" onclick="openLightbox('Logo 2.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Logo 2.PNG">
+                <div class="card-info"><h3>Brand Mark 02</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vector" class="reveal">
+        <h2 class="category-title">Vector</h2>
+        <div class="grid">
+            <div class="design-card" onclick="openLightbox('Vector 1.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Vector 1.PNG">
+                <div class="card-info"><h3>Vector Illustration 01</h3></div>
+            </div>
+            <div class="design-card" onclick="openLightbox('Vector 2.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Vector 2.PNG">
+                <div class="card-info"><h3>Vector Illustration 02</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="posters" class="reveal">
+        <h2 class="category-title">Posters</h2>
+        <div class="grid">
+            <div class="design-card" onclick="openLightbox('Poster 1.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Poster 1.PNG">
+                <div class="card-info"><h3>Poster Design 01</h3></div>
+            </div>
+            <div class="design-card" onclick="openLightbox('Poster 2.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Poster 2.PNG">
+                <div class="card-info"><h3>Poster Design 02</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="flyers" class="reveal">
+        <h2 class="category-title">Flyers</h2>
+        <div class="grid">
+            <div class="design-card" onclick="openLightbox('Flyer 1.PNG')">
+                <div class="photo-overlay"><div class="view-text">View Full</div></div>
+                <img src="Flyer 1.PNG">
+                <div class="card-info"><h3>Promotional Asset 01</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" class="lightbox-content" src="">
+    </div>
+
+    <footer>&copy; 2026 VISUAL PRESTIGE &bull; ALL RIGHTS RESERVED</footer>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = src;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('.design-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const rotateX = (e.clientY - rect.top - rect.height / 2) / 15;
+                const rotateY = (rect.width / 2 - (e.clientX - rect.left)) / 15;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = `rotateX(0) rotateY(0)`; });
+        });
+    </script>
+</body>
+</html>
